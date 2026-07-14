@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLE LAB — Tienda de Zapatillas</title>
+<style>
+  :root{
+    --ink:#121212;
+    --paper:#EDE8DD;
+    --tag:#F4F1EA;
+    --accent:#2E5EFF;
+    --accent-2:#FF5A1F;
+    --line:rgba(18,18,18,0.14);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1, h2, h3, .display{
+    font-family:'Arial Black', 'Helvetica Neue', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:-0.02em;
+    font-stretch:condensed;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    padding:24px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(237,232,220,0.15);
+    position:sticky;
+    top:0;
+    background:var(--ink);
+    z-index:10;
+  }
+
+  .logo{
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:0.02em;
+  }
+  .logo span{color:var(--accent-2);}
+
+  .header-cta{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    border:1px solid var(--paper);
+    padding:8px 14px;
+    border-radius:2px;
+    text-decoration:none;
+    color:var(--paper);
+    white-space:nowrap;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:64px 20px 48px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .hero-tag{
+    display:inline-block;
+    font-size:11px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    padding:5px 10px;
+    border-radius:2px;
+    margin-bottom:18px;
+  }
+
+  .hero h1{
+    font-size:clamp(38px, 11vw, 88px);
+    line-height:0.92;
+    max-width:900px;
+  }
+
+  .hero h1 em{
+    font-style:normal;
+    color:var(--accent-2);
+  }
+
+  .hero p{
+    max-width:480px;
+    margin-top:20px;
+    font-size:15px;
+    line-height:1.6;
+    color:rgba(237,232,220,0.7);
+  }
+
+  /* tread pattern signature strip */
+  .tread{
+    display:flex;
+    gap:6px;
+    margin-top:36px;
+    overflow:hidden;
+  }
+  .tread div{
+    width:14px;
+    height:28px;
+    background:var(--paper);
+    opacity:0.12;
+    transform:skewX(-15deg);
+    flex-shrink:0;
+  }
+  .tread div:nth-child(3n){background:var(--accent); opacity:0.4;}
+  .tread div:nth-child(5n){background:var(--accent-2); opacity:0.5;}
+
+  /* ---------- PRODUCTS ---------- */
+  .catalog{
+    padding:20px 20px 80px;
+  }
+
+  .catalog-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .catalog-head h2{
+    font-size:28px;
+  }
+
+  .catalog-head span{
+    font-size:12px;
+    color:rgba(237,232,220,0.5);
+    letter-spacing:0.05em;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  @media(min-width:640px){
+    .grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media(min-width:980px){
+    .grid{grid-template-columns:repeat(3, 1fr);}
+  }
+
+  .card{
+    background:var(--tag);
+    color:var(--ink);
+    border-radius:4px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+
+  .card-media{
+    aspect-ratio:1/1;
+    background:
+      repeating-linear-gradient(135deg, rgba(18,18,18,0.06) 0 2px, transparent 2px 14px),
+      #ded7c7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(18,18,18,0.35);
+    text-align:center;
+    padding:16px;
+  }
+
+  .card-body{
+    padding:16px 16px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    flex:1;
+  }
+
+  .card-label{
+    font-size:10px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:rgba(18,18,18,0.45);
+    border-bottom:1px dashed var(--line);
+    padding-bottom:8px;
+    display:flex;
+    justify-content:space-between;
+  }
+
+  .card-title{
+    font-size:19px;
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+  }
+
+  .card-price{
+    font-size:15px;
+    font-weight:700;
+    color:var(--accent);
+  }
+
+  .card-actions{
+    margin-top:auto;
+    display:flex;
+    gap:8px;
+    padding-top:8px;
+  }
+
+  .btn{
+    flex:1;
+    text-align:center;
+    padding:11px 10px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    text-decoration:none;
+    border-radius:2px;
+    transition:opacity 0.15s ease;
+  }
+  .btn:active{opacity:0.75;}
+
+  .btn-whatsapp{
+    background:var(--ink);
+    color:var(--paper);
+  }
+
+  .btn-pay{
+    background:var(--accent);
+    color:#fff;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:32px 20px 40px;
+    border-top:1px solid rgba(237,232,220,0.15);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    align-items:center;
+    text-align:center;
+  }
+  footer p{
+    font-size:12px;
+    color:rgba(237,232,220,0.5);
+  }
+  footer a{color:var(--accent);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SOLE<span>LAB</span></div>
+  <a class="header-cta" href="#catalogo">Ver catálogo</a>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">Envíos a todo el país</div>
+  <h1>Pisa <em>fuerte.</em><br>Zapatillas para la calle.</h1>
+  <p>Selección curada de zapatillas urbanas. Pedí por WhatsApp o pagá directo desde la web — vos elegís.</p>
+  <div class="tread" aria-hidden="true">
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div>
+  </div>
+</section>
+
+<section class="catalog" id="catalogo">
+  <div class="catalog-head">
+    <h2>Catálogo</h2>
+    <span id="stockCount"></span>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<footer>
+  <p>SOLE LAB — Hecho con ♥ para quienes viven en zapatillas.</p>
+  <p>Contacto directo: <a id="footerWhatsapp" href="#">WhatsApp</a></p>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — EDITÁ SOLO ESTO
+   ========================================================= */
+const CONFIG = {
+  storeName: "SOLE LAB",
+
+  // Tu número de WhatsApp CON código de país, sin +, sin espacios
+  // Ejemplo Argentina: "5491122334455"  |  España: "34612345678"
+  whatsappNumber: "5491122334455",
+
+  // Productos: agregá, editá o borrá los que quieras
+  products: [
+    {
+      name: "Runner Classic",
+      price: "$45.000",
+      note: "Talles 38–44",
+      // Link de pago (Mercado Pago, PayPal.me, etc). Dejalo en "" si no tenés todavía.
+      paymentLink: ""
+    },
+    {
+      name: "Street Low",
+      price: "$52.000",
+      note: "Talles 36–43",
+      paymentLink: ""
+    },
+    {
+      name: "Court Bold",
+      price: "$60.000",
+      note: "Talles 38–45",
+      paymentLink: ""
+    },
+    {
+      name: "Trail Grip",
+      price: "$58.000",
+      note: "Talles 39–44",
+      paymentLink: ""
+    },
+    {
+      name: "Retro 90",
+      price: "$49.000",
+      note: "Talles 37–42",
+      paymentLink: ""
+    },
+    {
+      name: "Urban Slip",
+      price: "$41.000",
+      note: "Talles 36–41",
+      paymentLink: ""
+    }
+  ]
+};
+/* ========================================================= */
+
+const waBase = `https://wa.me/${CONFIG.whatsappNumber}`;
+document.getElementById("footerWhatsapp").href =
+  `${waBase}?text=${encodeURIComponent("Hola, quiero más info sobre "+CONFIG.storeName)}`;
+
+const grid = document.getElementById("productGrid");
+document.getElementById("stockCount").textContent = CONFIG.products.length + " modelos disponibles";
+
+CONFIG.products.forEach((p, i) => {
+  const waMsg = encodeURIComponent(`Hola! Quiero pedir: ${p.name} (${p.price})`);
+  const waLink = `${waBase}?text=${waMsg}`;
+
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="card-media">Foto de<br>${p.name}</div>
+    <div class="card-body">
+      <div class="card-label"><span>Modelo ${String(i+1).padStart(2,'0')}</span><span>${p.note}</span></div>
+      <div class="card-title">${p.name}</div>
+      <div class="card-price">${p.price}</div>
+      <div class="card-actions">
+        <a class="btn btn-whatsapp" href="${waLink}" target="_blank" rel="noopener">WhatsApp</a>
+        ${p.paymentLink
+          ? `<a class="btn btn-pay" href="${p.paymentLink}" target="_blank" rel="noopener">Pagar</a>`
+          : `<a class="btn btn-pay" style="opacity:0.4; pointer-events:none;" href="#">Pagar</a>`}
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>
